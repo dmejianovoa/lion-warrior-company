@@ -143,6 +143,9 @@ export class Register implements OnInit, OnDestroy {
 
     this.userService.register(newUser).subscribe({
       next: (res: AuthResponse) => {
+        //Muestra la respuesta antes de redirigir (DEF-08)
+        this.registerSuccess = `${res.message}. Seras redirigido al inicio de sesión`;
+        this.name = '';
         //Limpia formulario despues de completado|
         this.name = '';
         this.lastname = '';
@@ -155,7 +158,7 @@ export class Register implements OnInit, OnDestroy {
 
         setTimeout(() => {
           this.router.navigate(['/login']);
-        }, 8000);
+        }, 3000);
       },
       error: (err: HttpErrorResponse) => {
         this.registerError = err.error?.message || '';

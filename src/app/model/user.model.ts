@@ -9,23 +9,8 @@ export interface User {
   userRole: 'admin' | 'barber' | 'client';
 }
 
-// Datos que espera POST /api/auth/register (refleja RegisterRequest del backend)
-export interface RegisterRequest {
-  userName: string;
-  lastName: string;
-  email: string;
-  phoneNumber: string;
-  password: string;
-}
-
-//Datos que espera POST /api/auth/login (refleja LoginRequest del backend)
-export interface LoginRequest {
-  email: string;
-  password: string;
-}
-
 // Respuesta de los endpoints de autenticación (refleja AuthResponse del backend)
 export interface AuthResponse {
-  message: string;
+  mensaje: string;
   user: User;
 }

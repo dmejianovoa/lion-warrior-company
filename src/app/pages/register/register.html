@@ -140,7 +140,15 @@
         </p>
 
         <!--BOTON-->
-        <button class="btn register-btn w-100 mb-3" (click)="onSubmit()">Registrarse</button>
+        <button class="btn register-btn w-100 mb-3" (click)="onSubmit()" [disabled]="isLoading">
+          <span
+            *ngIf="isLoading"
+            class="spinner-border spinner-border-sm me-2"
+            role="status"
+            aria-hidden="true"
+          ></span>
+          {{ isLoading ? 'Registrando...' : 'Registrarse' }}
+        </button>
       </div>
       <!-- BRAZO ENCIMA -->
       <img src="lionmen3.png" alt="" class="lion-arm" />

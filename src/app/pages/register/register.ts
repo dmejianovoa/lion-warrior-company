@@ -32,6 +32,7 @@ export class Register implements OnInit, OnDestroy {
   shake = false;
   registerError = '';
   registerSuccess = '';
+  isLoading = false; // true al momento de la respuesta de la API
 
   constructor(
     private userService: UserService,
@@ -141,10 +142,13 @@ export class Register implements OnInit, OnDestroy {
       password: this.password,
     };
 
+    this.isLoading = true;
     this.userService.register(newUser).subscribe({
       next: (res: AuthResponse) => {
+        //señal de cargado
+        this.isLoading = false;
         //Muestra la respuesta antes de redirigir (DEF-08)
-        this.registerSuccess = `${res.message}. Seras redirigido al inicio de sesión`;
+        this.registerSuccess = `${res.mensaje}. Seras redirigido al inicio de sesión`;
         this.name = '';
         //Limpia formulario despues de completado|
         this.name = '';
@@ -161,6 +165,8 @@ export class Register implements OnInit, OnDestroy {
         }, 3000);
       },
       error: (err: HttpErrorResponse) => {
+        //señal de cargado
+        this.isLoading = false;
         this.registerError =
           err.error?.message || 'No se pudo completar el registro. Intenta de nuevo.';
         this.cdr.detectChanges(); //forzar refresco de vista

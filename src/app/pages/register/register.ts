@@ -54,7 +54,7 @@ export class Register implements OnInit, OnDestroy {
     return pattern.test(email);
   }
   private isValidPassword(password: string): boolean {
-    const pattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+    const pattern = /^(?=.*[A-Za-z])(?=.*\d).{8,72}$/;
     return pattern.test(password);
   }
 

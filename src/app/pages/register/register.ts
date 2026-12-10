@@ -161,7 +161,8 @@ export class Register implements OnInit, OnDestroy {
         }, 3000);
       },
       error: (err: HttpErrorResponse) => {
-        this.registerError = err.error?.message || '';
+        this.registerError =
+          err.error?.message || 'No se pudo completar el registro. Intenta de nuevo.';
         this.cdr.detectChanges(); //forzar refresco de vista
         this.triggerShake();
       },
